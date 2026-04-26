@@ -1,41 +1,25 @@
-/** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
   content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
   		animation: {
-  			'bounce-short': 'bounce 20s ease-in-out',
-  			'shimmer-slide': 'shimmer-slide var(--speed) ease-in-out infinite alternate',
-  			'spin-around': 'spin-around calc(var(--speed) * 2) infinite linear'
+  			'ocean-wave': 'wave 10s linear infinite',
+  			'ocean-float': 'float 6s ease-in-out infinite',
+  			'ocean-pulse': 'pulse-ocean 4s cubic-bezier(0.4, 0, 0.6, 1) infinite'
   		},
   		keyframes: {
-  			bounce: {
-  				'0%, 100%': {
-  					transform: 'translateY(0)'
-  				},
-  				'50%': {
-  					transform: 'translateY(-10px)'
-  				}
+  			wave: {
+  				'0%': { transform: 'translateX(0)' },
+  				'100%': { transform: 'translateX(-50%)' }
   			},
-  			'shimmer-slide': {
-  				to: {
-  					transform: 'translate(calc(100cqw - 100%), 0)'
-  				}
+  			float: {
+  				'0%, 100%': { transform: 'translateY(0)' },
+  				'50%': { transform: 'translateY(-20px)' }
   			},
-  			'spin-around': {
-  				'0%': {
-  					transform: 'translateZ(0) rotate(0)'
-  				},
-  				'15%, 35%': {
-  					transform: 'translateZ(0) rotate(90deg)'
-  				},
-  				'65%, 85%': {
-  					transform: 'translateZ(0) rotate(270deg)'
-  				},
-  				'100%': {
-  					transform: 'translateZ(0) rotate(360deg)'
-  				}
+  			'pulse-ocean': {
+  				'0%, 100%': { opacity: 1 },
+  				'50%': { opacity: 0.5 }
   			}
   		},
   		borderRadius: {
@@ -44,6 +28,19 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			ocean: {
+  				50: '#f0f9ff',
+  				100: '#e0f2fe',
+  				200: '#bae6fd',
+  				300: '#7dd3fc',
+  				400: '#38bdf8',
+  				500: '#0ea5e9',
+  				600: '#0284c7',
+  				700: '#0369a1',
+  				800: '#075985',
+  				900: '#0c4a6e',
+  				950: '#082f49'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

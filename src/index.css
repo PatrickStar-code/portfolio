@@ -2,85 +2,291 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ocean-deep:       #012A4A;
+  --ocean-mid:        #013A63;
+  --ocean-surface:    #01497C;
+  --turquoise:        #2EC4B6;
+  --turquoise-glow:   #2EC4B680;
+  --turquoise-light:  #A8E6E1;
+  --coral:            #FF7F50;
+  --coral-glow:       #FF7F5060;
+  --sand:             #F4EBD0;
+  --ice-white:        #F8FAFC;
+
+  --background: 210 97% 14%;
+  --foreground: 210 100% 98%;
+  --card: 210 90% 16%;
+  --card-foreground: 210 100% 98%;
+  --popover: 210 90% 16%;
+  --popover-foreground: 210 100% 98%;
+  --primary: 177 63% 48%;
+  --primary-foreground: 210 97% 14%;
+  --secondary: 210 85% 18%;
+  --secondary-foreground: 210 100% 98%;
+  --muted: 210 80% 20%;
+  --muted-foreground: 39 53% 82%;
+  --accent: 18 100% 66%;
+  --accent-foreground: 210 97% 14%;
+  --destructive: 0 62.8% 50%;
+  --destructive-foreground: 210 100% 98%;
+  --border: 210 60% 25%;
+  --input: 210 60% 22%;
+  --ring: 177 63% 48%;
+  --radius: 0.75rem;
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--ocean-deep);
+}
+
+body {
+  background-color: var(--ocean-deep);
+  color: var(--ice-white);
+  font-family: 'Inter', 'Outfit', sans-serif;
+  overflow-x: hidden;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ebf8ff; /* Azul claro */
+  background: var(--ocean-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3182ce; /* Azul forte */
+  background: linear-gradient(180deg, #2EC4B6, #FF7F50);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2c5282; /* Azul mais escuro ao passar o mouse */
+  background: linear-gradient(180deg, #FF7F50, #2EC4B6);
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(1deg); }
+  66%       { transform: translateY(-6px) rotate(-1deg); }
 }
+
+@keyframes bubbleRise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.7; }
+  50%  { transform: translateY(-45vh) scale(1.1) translateX(8px); opacity: 0.5; }
+  100% { transform: translateY(-95vh) scale(0.8); opacity: 0; }
+}
+
+@keyframes oceanWave {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+@keyframes sunRay {
+  0%, 100% { opacity: 0.06; transform: scaleX(1); }
+  50%       { opacity: 0.14; transform: scaleX(1.15); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 12px 2px var(--turquoise-glow); }
+  50%       { box-shadow: 0 0 28px 8px var(--turquoise-glow); }
+}
+
+@keyframes coralPulse {
+  0%, 100% { box-shadow: 0 0 12px 2px var(--coral-glow); }
+  50%       { box-shadow: 0 0 28px 8px var(--coral-glow); }
+}
+
+@keyframes ringRotate {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes particleDrift {
+  0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-20px) translateX(20px); opacity: 0; }
+}
+
+@keyframes navBubbleRise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+}
+
+@keyframes bounce-short {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes shimmer-slide {
+  to { transform: translate(calc(100cqw - 100%), 0); }
+}
+
+@keyframes spin-around {
+  0%         { transform: translateZ(0) rotate(0); }
+  15%, 35%   { transform: translateZ(0) rotate(90deg); }
+  65%, 85%   { transform: translateZ(0) rotate(270deg); }
+  100%       { transform: translateZ(0) rotate(360deg); }
+}
+
+.glass-card {
+  background: rgba(1, 42, 74, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(46, 196, 182, 0.18);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 8px 32px rgba(1, 42, 74, 0.5),
+    inset 0 1px 0 rgba(46, 196, 182, 0.1);
+}
+
+.glass-card:hover {
+  border-color: rgba(46, 196, 182, 0.38);
+  box-shadow:
+    0 12px 48px rgba(1, 42, 74, 0.7),
+    0 0 24px rgba(46, 196, 182, 0.1),
+    inset 0 1px 0 rgba(46, 196, 182, 0.15);
+}
+
+.ocean-glow {
+  text-shadow: 0 0 20px rgba(46, 196, 182, 0.6);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #2EC4B6 0%, #F4EBD0 50%, #FF7F50 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.turquoise-text {
+  background: linear-gradient(135deg, #2EC4B6, #A8E6E1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg,
+    #2EC4B6 0%,
+    #F8FAFC 30%,
+    #FF7F50 50%,
+    #F8FAFC 70%,
+    #2EC4B6 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.ocean-bg {
+  background: linear-gradient(135deg, #012A4A, #013A63, #01497C, #012A4A);
+  background-size: 400% 400%;
+  animation: oceanWave 12s ease infinite;
+}
+
+.sun-ray {
+  position: absolute;
+  top: 0;
+  transform-origin: top center;
+  background: linear-gradient(180deg, rgba(244,235,208,0.18) 0%, transparent 80%);
+  animation: sunRay 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bubble-decoration {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%,
+    rgba(46,196,182,0.25),
+    rgba(1,42,74,0.1)
+  );
+  border: 1px solid rgba(46,196,182,0.3);
+  backdrop-filter: blur(4px);
+  animation: float 6s ease-in-out infinite;
+}
+
+.btn-coral {
+  background: linear-gradient(135deg, #FF7F50, #FF6030);
+  color: #012A4A;
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  animation: coralPulse 3s ease-in-out infinite;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-coral:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 36px rgba(255,127,80,0.5);
+  animation: none;
+}
+
+.btn-turquoise {
+  background: linear-gradient(135deg, #2EC4B6, #1FA89C);
+  color: #012A4A;
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-turquoise:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 36px rgba(46,196,182,0.5);
+}
+
+.coral-divider {
+  position: relative;
+}
+
+.coral-divider::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #2EC4B6, #FF7F50, #2EC4B6, transparent);
+  opacity: 0.4;
+}
+
+.tech-badge {
+  background: rgba(255,127,80,0.12);
+  border: 1px solid rgba(255,127,80,0.35);
+  color: #FF7F50;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.tech-badge:hover {
+  background: rgba(255,127,80,0.25);
+  border-color: rgba(255,127,80,0.6);
+  box-shadow: 0 0 12px rgba(255,127,80,0.3);
+}
+
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }

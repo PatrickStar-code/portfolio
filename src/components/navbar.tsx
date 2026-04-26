@@ -1,163 +1,222 @@
-import { motion } from "framer-motion";
-import { Menu, Sun, Moon } from "lucide-react";
-import { useState, useEffect } from "react";
-import { Link } from "react-scroll"; // Importando o Link do react-scroll
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-scroll";
+
+interface NavBubble {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+}
+
+let bubbleCounter = 0;
 
 export default function Navbar() {
-  const WindownTheme = window.matchMedia(
-    "(prefers-color-scheme: dark)"
-  ).matches;
-
   const [isOpen, setIsOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(WindownTheme);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [navBubbles, setNavBubbles] = useState<NavBubble[]>([]);
 
   const links = [
-    { name: "Inicio", href: "inicio" },
+    { name: "Início", href: "inicio" },
     { name: "Sobre", href: "sobre" },
     { name: "Projetos", href: "projetos" },
     { name: "Contato", href: "contato" },
   ];
 
   useEffect(() => {
-    const root = window.document.documentElement;
-
-    if (isDarkMode) {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-  }, [isDarkMode]);
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    document.documentElement.classList.remove("dark");
+  }, []);
+
+  const spawnBubbles = useCallback((e: React.MouseEvent) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top;
+
+    const newBubbles: NavBubble[] = Array.from({ length: 6 }, () => ({
+      id: bubbleCounter++,
+      x: x + (Math.random() - 0.5) * 40,
+      y,
+      size: Math.random() * 14 + 6,
+    }));
+
+    setNavBubbles((prev) => [...prev, ...newBubbles]);
+
+    setTimeout(() => {
+      setNavBubbles((prev) =>
+        prev.filter((b) => !newBubbles.find((nb) => nb.id === b.id)),
+      );
+    }, 1400);
   }, []);
 
   return (
-    <nav
-      className={`fixed w-full transition-all duration-300 z-50 ${
-        isScrolled
-          ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur shadow-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <motion.div
-          className="text-2xl font-bold text-gray-800 dark:text-white"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-        >
-          <a href="#inicio">PatrickStarCode</a>
-        </motion.div>
-
-        {/* Links grandes */}
-        <div className="hidden md:flex gap-6 items-center">
-          {links.map((item, index) => (
-            <motion.div key={item.name}>
-              <Link
-                to={item.href} // Usando o Link do react-scroll para navegar suavemente
-                smooth={true}
-                duration={500}
-                offset={-70} // Ajusta a posição de scroll
-              >
-                <motion.a
-                  href={`#${item.href}`}
-                  className="text-gray-700 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  {item.name}
-                </motion.a>
-              </Link>
-            </motion.div>
+    <>
+      <div className="fixed inset-0 pointer-events-none z-[200]">
+        <AnimatePresence>
+          {navBubbles.map((bubble) => (
+            <motion.div
+              key={bubble.id}
+              initial={{ opacity: 0.8, scale: 1, x: bubble.x, y: bubble.y }}
+              animate={{
+                opacity: 0,
+                scale: 0.5,
+                y: bubble.y - 120,
+                x: bubble.x + (Math.random() - 0.5) * 30,
+              }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+              className="absolute rounded-full"
+              style={{
+                width: bubble.size,
+                height: bubble.size,
+                border: "1.5px solid rgba(46, 196, 182, 0.7)",
+                background:
+                  "radial-gradient(circle at 30% 30%, rgba(248,250,252,0.3), rgba(46,196,182,0.05))",
+                transform: "translate(-50%, -50%)",
+              }}
+            />
           ))}
-          {/* Botão de tema */}
-          <motion.div
-            className="ml-4 relative w-12 h-6 flex items-center bg-gray-200 dark:bg-gray-700 rounded-full cursor-pointer"
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            initial={{ scale: 0.9 }}
-            animate={{ scale: 1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <motion.div
-              className={`w-6 h-6 bg-white dark:bg-gray-900 rounded-full shadow-md flex items-center justify-center transform transition-transform ${
-                isDarkMode ? "translate-x-6" : "translate-x-0"
-              }`}
-              layout
-            >
-              {isDarkMode ? (
-                <Moon size={16} className="text-blue-500" />
-              ) : (
-                <Sun size={16} className="text-yellow-500" />
-              )}
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Botão de menu (mobile) */}
-        <div className="md:hidden flex items-center gap-4">
-          <motion.div
-            className="relative w-12 h-6 flex items-center bg-gray-200 dark:bg-gray-800 rounded-full cursor-pointer"
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            initial={{ scale: 0.9 }}
-            animate={{ scale: 1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <motion.div
-              className={`w-6 h-6 bg-white dark:bg-gray-900 rounded-full shadow-md flex items-center justify-center transform transition-transform ${
-                isDarkMode ? "translate-x-6" : "translate-x-0"
-              }`}
-              layout
-            >
-              {isDarkMode ? (
-                <Moon size={16} className="text-blue-500" />
-              ) : (
-                <Sun size={16} className="text-yellow-500" />
-              )}
-            </motion.div>
-          </motion.div>
-          <button
-            className="text-gray-800 dark:text-white"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            <Menu size={24} />
-          </button>
-        </div>
+        </AnimatePresence>
       </div>
 
-      {/* Menu mobile */}
-      {isOpen && (
-        <motion.div
-          className="md:hidden bg-white dark:bg-gray-900 shadow-md"
-          initial={{ height: 0 }}
-          animate={{ height: "auto" }}
-          exit={{ height: 0 }}
-        >
-          <ul className="flex flex-col items-center gap-4 py-4">
-            {links.map((item) => (
-              <li key={item.name}>
-                <Link to={item.href} smooth={true} duration={500} offset={-70}>
-                  <a
-                    href={`#${item.href}`}
-                    className="text-gray-700 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400"
-                    onClick={() => setIsOpen(false)}
+      <nav
+        className={`fixed w-full transition-all duration-500 z-50 ${
+          isScrolled
+            ? "backdrop-blur-xl border-b border-[rgba(46,196,182,0.15)] shadow-[0_4px_30px_rgba(1,42,74,0.6)]"
+            : "backdrop-blur-md"
+        }`}
+        style={{
+          background: isScrolled
+            ? "rgba(1, 42, 74, 0.75)"
+            : "rgba(1, 42, 74, 0.4)",
+        }}
+      >
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <motion.a
+            href="#inicio"
+            className="text-2xl font-bold tracking-tight relative group"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <span style={{ color: "#2EC4B6" }}>Patrick</span>
+            <span style={{ color: "#2EC4B6" }}>Star</span>
+            <span style={{ color: "#F4EBD0" }}>Code</span>
+            <span
+              className="absolute -bottom-1 left-0 w-0 h-px group-hover:w-full transition-all duration-500"
+              style={{
+                background: "linear-gradient(90deg, #2EC4B6, #2EC4B6)",
+              }}
+            />
+          </motion.a>
+
+          <div className="hidden md:flex gap-8 items-center">
+            {links.map((item, index) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: -15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 + 0.2, duration: 0.5 }}
+              >
+                <div
+                  className="relative group cursor-pointer"
+                  onClick={spawnBubbles}
+                >
+                  <Link
+                    to={item.href}
+                    smooth={true}
+                    duration={600}
+                    offset={-70}
                   >
-                    {item.name}
-                  </a>
-                </Link>
-              </li>
+                    <span
+                      className="text-sm font-medium transition-all duration-300 group-hover:text-[#2EC4B6]"
+                      style={{ color: "#F4EBD0" }}
+                    >
+                      {item.name}
+                    </span>
+                    <span
+                      className="absolute -bottom-1 left-0 w-0 h-px group-hover:w-full transition-all duration-300"
+                      style={{
+                        background: "linear-gradient(90deg, #2EC4B6, #FF7F50)",
+                      }}
+                    />
+                    <span
+                      className="absolute inset-0 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
+                      style={{
+                        background:
+                          "radial-gradient(ellipse at center, rgba(46,196,182,0.08) 0%, transparent 70%)",
+                        filter: "blur(8px)",
+                      }}
+                    />
+                  </Link>
+                </div>
+              </motion.div>
             ))}
-          </ul>
-        </motion.div>
-      )}
-    </nav>
+          </div>
+
+          <div className="md:hidden flex items-center">
+            <motion.button
+              className="p-2 rounded-lg border transition-all duration-300"
+              style={{
+                borderColor: "rgba(46,196,182,0.3)",
+                color: "#2EC4B6",
+                background: "rgba(46,196,182,0.05)",
+              }}
+              onClick={() => setIsOpen(!isOpen)}
+              whileTap={{ scale: 0.95 }}
+            >
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
+            </motion.button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="md:hidden overflow-hidden border-t"
+              style={{
+                background: "rgba(1, 42, 74, 0.92)",
+                backdropFilter: "blur(20px)",
+                borderColor: "rgba(46,196,182,0.15)",
+              }}
+            >
+              <ul className="flex flex-col items-center gap-1 py-4 px-4">
+                {links.map((item) => (
+                  <li key={item.name} className="w-full">
+                    <div
+                      className="block w-full text-center py-3 rounded-xl transition-all duration-300 cursor-pointer"
+                      style={{ color: "#F4EBD0" }}
+                      onClick={(e) => {
+                        spawnBubbles(e);
+                        setIsOpen(false);
+                      }}
+                    >
+                      <Link
+                        to={item.href}
+                        smooth={true}
+                        duration={600}
+                        offset={-70}
+                      >
+                        {item.name}
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    </>
   );
 }

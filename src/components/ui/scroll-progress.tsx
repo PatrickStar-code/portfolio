@@ -17,11 +17,13 @@ export default function ScrollProgress({ className }: ScrollProgressProps) {
   return (
     <motion.div
       className={cn(
-        "fixed inset-x-0 top-0 z-[1000] h-1 origin-left bg-gradient-to-r from-blue-300 via-blue-400 to-blue-600",
+        "fixed inset-x-0 top-0 z-[1000] h-[3px] origin-left",
         className
       )}
       style={{
         scaleX,
+        background: "linear-gradient(90deg, #2EC4B6, #FF7F50, #2EC4B6)",
+        boxShadow: "0 0 8px rgba(46, 196, 182, 0.6)",
       }}
     />
   );
