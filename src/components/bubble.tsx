@@ -38,7 +38,7 @@ export default function Bubble() {
         }}
       >
         <motion.img
-          src="/images/me.jpg"
+          src="/images/me.jpeg"
           alt="Patrick da Silva Almeida"
           className="rounded-full object-cover"
           style={{
